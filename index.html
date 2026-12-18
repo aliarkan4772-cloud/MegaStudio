@@ -1758,7 +1758,18 @@ window.__MS_FEATURE_PACKS__ = {"fa":{"code":"fa","name":"فارسی","native_nam
 </script>
 
 <script>
-window.MegaEngine = window.MegaEngine || { filterByContext: function(t) { return Array.isArray(t) ? t : []; } };
+window.MegaEngine = window.MegaEngine || {};
+if (!window.MegaEngine.filterByContext) {
+  window.MegaEngine.filterByContext = function(t) { return Array.isArray(t) ? t : []; };
+}
+if (!window.MegaEngine.render) {
+  window.MegaEngine.render = function(s, r, c) {
+    var ctx = c || (r && typeof r === "object" ? r : {});
+    return typeof s === "string" ? s.replace(/\{(\w+)\}/g, function(m, k) {
+      return ctx && ctx[k] != null ? String(ctx[k]) : m;
+    }) : "";
+  };
+}
 window.__msSafeSubst = window.__msSafeSubst || function(tpl, ctx){
   try {
     if (typeof tpl !== 'string') return tpl;
