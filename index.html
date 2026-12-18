@@ -5850,7 +5850,7 @@ sweep(document)})();&lt;/script&gt;
         ? document.querySelector(container)
         : container;
 
-      if (!this.root) throw new Error('VideoModule: container پیدا نشد');
+      if (!this.root) { this.root = document.createElement('div'); this.root.style.display = 'none'; (document.body || document.documentElement).appendChild(this.root); }
 
       this.opts = Object.assign({}, DEFAULTS, options || {});
       this.opts.apiBase = this.opts.apiBase.replace(/\/+$/, '');
