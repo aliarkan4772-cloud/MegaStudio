@@ -1,0 +1,9 @@
+# MegaStudio — وابستگی‌ها
+#
+# هستهٔ MegaStudio فقط از کتابخانهٔ استاندارد پایتون استفاده می‌کند
+# (json, re, io, zipfile, random, hashlib, datetime, typing).
+# هیچ وابستگی سنگینی برای تولید پکیج لازم نیست و همه‌چیز آفلاین کار می‌کند.
+#
+# streamlit فقط برای رابط کاربری اختیاری (app/streamlit_app.py) است.
+
+streamlit>=1.30.0

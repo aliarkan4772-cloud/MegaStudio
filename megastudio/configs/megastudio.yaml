@@ -1,0 +1,60 @@
+# پیکربندی MegaStudio
+# همهٔ مقادیر پیش‌فرض اینجا متمرکز شده‌اند و با --config قابل بازنویسی‌اند.
+
+app:
+  name: MegaStudio
+  version: "1.0.0"
+  offline: true          # هیچ API خارجی فراخوانی نمی‌شود
+  telemetry: false
+
+defaults:
+  lang: fa               # fa | en | ar | tr | zh | hi
+  platform: instagram
+  industry: ""
+  audience: ""
+
+pipeline:
+  # ترتیب اجرای ماژول‌ها (هماهنگ‌کننده همین ترتیب را دنبال می‌کند)
+  order:
+    - brand     # BrandForge  → هویت + داستان برند  (بخش ۱ و ۲)
+    - story     # PlotTwist   → روایت عمیق           (بخش ۳)
+    - content   # ContentCraft→ محتوا و برنامه‌ریزی  (بخش ۴ تا ۱۱)
+
+counts:
+  posts: 30
+  stories: 10
+  reels: 5
+  email_weeks: 4
+  ads: 5
+  personas: 3
+  calendar_months: 3
+  narrative_acts: 7
+  kpis: 10
+
+features:
+  localization: true      # ۶ زبان با بسته‌های مستقل
+  rtl_support: true       # چرخش خودکار برای فارسی و عربی
+  localized_digits: true  # ارقام بومی (۱۲۳ / ١٢٣ / १२३)
+  deterministic: true     # ورودی یکسان → خروجی یکسان (seed پایدار)
+  zip_export: true
+  html_report: true
+  browser_version: true   # خروجی تک‌فایل HTML آفلاین
+
+plotwist:
+  # پل اتصال به PlotTwist اصلی (در صورت وجود GPU)
+  mode: template          # template | neural
+  neural:
+    enabled: false
+    model_path: ""        # مسیر checkpoint مدل آموزش‌دیده
+    device: cpu           # cpu | cuda
+    fallback_to_template: true   # اگر مدل نبود، قالب‌محور کار کن
+
+output:
+  formats: [json, md, txt, html, zip]
+  directory: ./out
+  embed_assets: true      # همه‌چیز در یک فایل
+
+ui:
+  tabs: [identity, story, content, audience, calendar]
+  sticky_generate_button: true
+  top_generate_button: true    # دکمهٔ اصلی بالای فرم (ضدهمپوشانی با نوارهای شناور)
