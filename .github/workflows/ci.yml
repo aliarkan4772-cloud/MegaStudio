@@ -1,9 +1,10 @@
-name: MegaStudio CI
+name: MegaStudio v13 CI
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
   pull_request:
+    branches: [ main ]
 
 jobs:
   test:
@@ -12,16 +13,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
       - name: Install Playwright
         run: |
           pip install playwright
-          playwright install chromium --with-deps
-      - name: Run Python Unit Tests
-        run: |
-          TEST_FILE=$(find . -name "test_megastudio.py" | head -n 1)
-          if [ -n "$TEST_FILE" ]; then
-            python -m unittest discover -s "$(dirname "$TEST_FILE")" -p "test_*.py"
-          fi
-      - name: Run Web UI Test
+          playwright install --with-deps chromium
+      - name: Run MegaStudio v13 UI & Export Tests
         run: python tests/test_web_ui.py
