@@ -1,10 +1,9 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-def test_index_loads_cleanly():
-    candidates = [Path("index.html"), Path("dist/index.html")] + list(Path(".").rglob("index.html"))
-    html_file = next((p for p in candidates if p.exists()), None)
-    assert html_file is not None, "index.html پیدا نشد"
+def test_index_loads_and_autosaves():
+    html_file = Path("index.html")
+    assert html_file.exists(), "index.html پیدا نشد"
 
     js_errors = []
     with sync_playwright() as p:
@@ -12,10 +11,19 @@ def test_index_loads_cleanly():
         page = browser.new_page()
         page.on("pageerror", lambda err: js_errors.append(str(err)))
         page.goto(html_file.resolve().as_uri())
+
         assert page.title() != "", "عنوان صفحه خالی است"
+
+        page.fill("#fIdea", "کافه کتاب تخصصی در تهران")
+        page.click("#btnGen")
+        assert page.locator("#output").inner_text().strip() != "", "خروجی تولید نشد"
+
+        page.reload()
+        assert page.locator("#fIdea").input_value() == "کافه کتاب تخصصی در تهران", "ذخیره خودکار کار نکرد"
+        assert page.locator("#msHistoryBox").is_visible(), "نوار تاریخچه نمایش داده نشد"
         assert len(js_errors) == 0, f"خطای جاوااسکریپت: {js_errors}"
         browser.close()
 
 if __name__ == "__main__":
-    test_index_loads_cleanly()
-    print("Web UI test passed successfully.")
+    test_index_loads_and_autosaves()
+    print("Web UI & Auto-save test passed successfully.")

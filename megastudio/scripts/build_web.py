@@ -23,7 +23,7 @@ sys.path.insert(0, ROOT)
 from src.locales import PACKS, available_languages  # noqa: E402
 
 WEB_SRC = os.path.join(ROOT, "web_src")
-OUTPUT = os.path.join(os.path.dirname(ROOT), "..", "webpages", "megastudio", "index.html")
+OUTPUT = os.path.join(os.path.dirname(ROOT), "index.html")
 
 # ---------------------------------------------------------------- ثابت‌ها
 
@@ -191,6 +191,10 @@ def build() -> str:
     html = html.replace("__I18N_JSON__", _js(_i18n()))
     html = html.replace("__ENGINE_JS__", engine)
     html = html.replace("__RENDER_JS__", render)
+    autosave_path = os.path.join(WEB_SRC, "_autosave.js")
+    if os.path.exists(autosave_path):
+        with open(autosave_path, encoding="utf-8") as af:
+            html = html.replace("</body>", f"<script>\n{af.read()}\n</script>\n</body>")
     return html
 
 
