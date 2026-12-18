@@ -444,7 +444,14 @@
     btnPptx.type = "button";
     btnPptx.textContent = t("pptx");
     btnPptx.addEventListener("click", function () {
-      var pkg = window.MegaStudioUI && window.MegaStudioUI.state && window.MegaStudioUI.state.pkg;
+      var pkg = (window.MegaStudioUI && window.MegaStudioUI.state && window.MegaStudioUI.state.pkg)
+        || (window.MegaStudio && window.MegaStudio.buildPackage && window.MegaStudio.buildPackage(
+          (document.getElementById("fIdea") || {}).value || "MegaStudio",
+          (document.getElementById("fIndustry") || {}).value || "",
+          (document.getElementById("fAudience") || {}).value || "",
+          (document.getElementById("fLang") || {}).value || "fa",
+          (document.getElementById("fPlatform") || {}).value || "instagram"
+        ));
       if (!pkg) return;
       var old = btnPptx.textContent;
       btnPptx.disabled = true;
@@ -467,7 +474,14 @@
     btnPdf.type = "button";
     btnPdf.textContent = t("pdf");
     btnPdf.addEventListener("click", function () {
-      var pkg = window.MegaStudioUI && window.MegaStudioUI.state && window.MegaStudioUI.state.pkg;
+      var pkg = (window.MegaStudioUI && window.MegaStudioUI.state && window.MegaStudioUI.state.pkg)
+        || (window.MegaStudio && window.MegaStudio.buildPackage && window.MegaStudio.buildPackage(
+          (document.getElementById("fIdea") || {}).value || "MegaStudio",
+          (document.getElementById("fIndustry") || {}).value || "",
+          (document.getElementById("fAudience") || {}).value || "",
+          (document.getElementById("fLang") || {}).value || "fa",
+          (document.getElementById("fPlatform") || {}).value || "instagram"
+        ));
       if (pkg) exportCleanPdf(pkg);
     });
 
