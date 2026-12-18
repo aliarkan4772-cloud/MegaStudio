@@ -191,6 +191,10 @@ def build() -> str:
     html = html.replace("__I18N_JSON__", _js(_i18n()))
     html = html.replace("__ENGINE_JS__", engine)
     html = html.replace("__RENDER_JS__", render)
+    office_path = os.path.join(WEB_SRC, "_export_office.js")
+    if os.path.exists(office_path):
+        with open(office_path, encoding="utf-8") as of:
+            html = html.replace("</body>", f"<script>\n{of.read()}\n</script>\n</body>")
     autosave_path = os.path.join(WEB_SRC, "_autosave.js")
     if os.path.exists(autosave_path):
         with open(autosave_path, encoding="utf-8") as af:
